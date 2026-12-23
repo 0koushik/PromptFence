@@ -1,0 +1,23 @@
+name: PromptFence CI Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-mdm-profiles:
+    name: Validate Jamf & Intune Templates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Intune Android JSON
+        run: python3 -m json.tool mdm/intune-android-work-profile.json > /dev/null
+
+      - name: Validate Jamf iOS XML
+        run: |
+          python3 -c "import plistlib; plistlib.load(open('mdm/jamf-ios-per-app-vpn.mobileconfig', 'rb'))"
+          echo "All MDM profiles validated successfully."
