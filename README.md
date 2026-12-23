@@ -1,4 +1,4 @@
-# PromptFence
+[# PromptFence
 
 **Endpoint-Based Deep Security Gateway for AI**  
 Zero-trust, on-device AI governance for macOS, Windows, iOS, and Android—without routing employee prompts through a centralized cloud proxy.
@@ -21,3 +21,4 @@ Traditional cloud-proxy AI security introduces latency, high egress bills, and a
 ## Architecture
 ![PromptFence Architecture](architecture.png)
 - **High-Level & Low-Level Schematics:** Covers Desktop Daemons, Mobile MDM Enforcement, Local Inspection Pipeline, and mTLS SIEM Forwarding.
+](https://github.com/0koushik/PromptFence/blob/main/README.md])
