@@ -11,22 +11,26 @@ sequenceDiagram
     participant GW as Local Gateway (127.0.0.1:8080)
     participant DB as SQLite Audit DB
 
-    User->>DOM: Types prompt & presses Enter
-    CS->>DOM: Intercepts keydown (preventDefault)
-    CS->>CS: Run PII_PATTERNS (redact) & INJECTION_PATTERNS (block)
+    User->>DOM: Types prompt and presses Enter
+    DOM->>CS: Intercept keydown event (preventDefault)
+    activate CS
+    CS->>CS: Run PII_PATTERNS (redacts API keys, emails, cards)
+    CS->>CS: Run INJECTION_PATTERNS (blocks adversarial payload)
     CS->>CS: Compute SHA-256 via Web Crypto API
-    CS->>Store: Append metadata (timestamp, action, findings, sha256)
+    CS->>Store: Save metadata (timestamp, action, findings, sha256)
 
-    opt If "Sync to Local Gateway" is enabled
+    opt Sync to Local Gateway Enabled
         CS->>GW: POST /v1/inspect { prompt }
         GW->>DB: INSERT audit record (SHA-256 only)
+        GW-->>CS: 200 OK Response
     end
 
-    alt Blocked (Prompt Injection)
-        CS-->>User: Show red alert banner; abort submission
-    else Redacted (PII / Secret Found)
+    alt Prompt Blocked
+        CS-->>User: Show red alert banner and abort submission
+    else Prompt Redacted
         CS->>DOM: Replace input text with sanitized_prompt
-        CS-->>User: Show yellow banner; prompt user to review & resubmit
-    else Allowed (Clean)
-        CS->>DOM: Re-dispatch Enter event (bypassNext = true)
+        CS-->>User: Show yellow banner (review and press Enter)
+    else Prompt Allowed
+        CS->>DOM: Re-dispatch Enter event with bypassNext = true
     end
+    deactivate CS
