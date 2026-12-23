@@ -1,12 +1,3 @@
-
----
-
-### Step 2: Create `docs/LLD.md` on GitHub
-1. Click **Add file → Create new file**.
-2. In the filename box, type **`docs/LLD.md`**.
-3. Paste the content below and click **Commit changes**.
-
-```markdown
 # PromptFence — Low-Level Design (LLD)
 
 ## 1. Request & Inspection Flow
