@@ -1,0 +1,33 @@
+{
+  "profileName": "PromptFence — Android Work Profile AI Governance",
+  "description": "Enforces on-device AI traffic inspection via Always-On Per-App VPN inside the Android Enterprise Work Profile.",
+  "platform": "androidWorkProfile",
+  "managedConfiguration": {
+    "packageName": "com.promptfence.android.gateway",
+    "vpnMode": "perApp",
+    "alwaysOnVpn": true,
+    "lockdownMode": false,
+    "localInspectionEndpoint": "127.0.0.1:8443",
+    "dlpPolicy": {
+      "enabled": true,
+      "mode": "redact",
+      "detectPii": true,
+      "detectSecretsAndApiKeys": true
+    },
+    "promptInjectionDefense": {
+      "enabled": true,
+      "action": "block"
+    },
+    "telemetry": {
+      "localRingBuffer": "encrypted_sqlite",
+      "siemForwarding": "mTLS_metadata_only",
+      "hashAlgorithm": "SHA-256"
+    },
+    "approvedAiHosts": [
+      "api.openai.com",
+      "api.anthropic.com",
+      "generativelanguage.googleapis.com",
+      "copilot.microsoft.com"
+    ]
+  }
+}
