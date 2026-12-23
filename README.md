@@ -19,4 +19,5 @@ Traditional cloud-proxy AI security introduces latency, high egress bills, and a
 - `.github/workflows/` — Automated CI build pipelines for `.pkg` and `.msi` packages
 
 ## Architecture
+![PromptFence Architecture](architecture.png)
 - **High-Level & Low-Level Schematics:** Covers Desktop Daemons, Mobile MDM Enforcement, Local Inspection Pipeline, and mTLS SIEM Forwarding.
