@@ -18,7 +18,11 @@ Traditional cloud-proxy AI security introduces latency, high egress bills, and a
 - `validation/` — Garak adversarial testing playbook & sample logs
 - `.github/workflows/` — Automated CI build pipelines for `.pkg` and `.msi` packages
 
-## Architecture
-![PromptFence Architecture](architecture.png)
-- **High-Level & Low-Level Schematics:** Covers Desktop Daemons, Mobile MDM Enforcement, Local Inspection Pipeline, and mTLS SIEM Forwarding.
-](https://github.com/0koushik/PromptFence/blob/main/README.md])
+## Architecture & Design Documentation
+
+For a full technical breakdown of PromptFence's zero-cloud-egress architecture, data flows, detection rules, and API contracts:
+
+| Document | Scope | Link |
+| :--- | :--- | :--- |
+| **High-Level Design (HLD)** | System context, trust boundaries, component architecture & MDM rollout | [View HLD (`docs/HLD.md`)](docs/HLD.md) |
+| **Low-Level Design (LLD)** | Sequence diagrams, regex/blocking engine, `/v1/inspect` API & SQLite schema | [View LLD (`docs/LLD.md`)](docs/LLD.md) |
