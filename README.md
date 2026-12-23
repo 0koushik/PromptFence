@@ -1,4 +1,4 @@
-[# PromptFence
+# PromptFence
 
 **Endpoint-Based Deep Security Gateway for AI**  
 Zero-trust, on-device AI governance for macOS, Windows, iOS, and Android—without routing employee prompts through a centralized cloud proxy.
