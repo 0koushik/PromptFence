@@ -1,3 +1,7 @@
+# PromptFence — Low-Level Design (LLD)
+
+## 1. Request & Inspection Flow
+
 ```mermaid
 sequenceDiagram
     actor User
